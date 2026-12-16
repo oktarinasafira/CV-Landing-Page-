@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oktarina Safira — UI/UX Designer &amp; Junior Web Developer</title>
+  <meta name="description" content="Portofolio CV Oktarina Safira — UI/UX Designer yang mengubah ide menjadi pengalaman digital yang menarik, interaktif, dan mudah digunakan." />
+
+  <!-- Editorial Dark Fonts: Playfair Display (Monogram), Anton (Display), Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS (SESUAI design.md)
+       ========================================= */
+    :root {
+      --bg-base: #0c0e12;
+      --bg-surface: #15181e;
+      --bg-surface-elevated: #1b1f27;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.22);
+
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+
+      --accent-metallic: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 48%, #94a3b8 100%);
+      --accent-text-on-light: #0c0e12;
+
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 75% 12%, rgba(255, 255, 255, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 18% 85%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .section-link {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .section-link:hover {
+      color: var(--text-primary);
+    }
+
+    /* Tombol Metalik */
+    .btn-metallic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 22px;
+      background: var(--accent-metallic);
+      color: var(--accent-text-on-light);
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform var(--transition), filter var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-metallic:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 28px rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-metallic.pill {
+      border-radius: var(--radius-pill);
+      padding: 9px 18px;
+      font-size: 0.72rem;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* =========================================
+       2. NAVBAR
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 14, 18, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 20px;
+    }
+
+    .monogram {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       3. HERO SECTION (EDITORIAL SPLIT + PORTRAIT)
+       ========================================= */
+    .hero {
+      padding: 48px 0 40px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+    }
+
+    .hero-eyebrow strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-display {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 8.2vw, 6.25rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 15%, #b4bac4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 22px;
+    }
+
+    .hero-tagline {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 470px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Kolom Foto Hero + Orbital Ring */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .orbital-ring {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+      transform: translate(18px, -10px);
+    }
+
+    .orbital-star {
+      position: absolute;
+      right: -7px;
+      top: 58%;
+      width: 14px;
+      height: 14px;
+      color: var(--text-primary);
+    }
+
+    .hero-photo-card {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 14, 18, 0.52) 0%, transparent 22%);
+      pointer-events: none;
+    }
+
+    /* Crop presisi foto portrait 9:16 (dari atas kepala hingga jam tangan) */
+    .hero-photo-card img {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 120%;
+      max-width: none;
+      height: auto;
+      transform: translate(-47.5%, -35.5%);
+      filter: contrast(1.03) saturate(0.92);
+    }
+
+    .hero-availability {
+      position: absolute;
+      right: 0;
+      bottom: 8px;
+      text-align: right;
+      z-index: 3;
+    }
+
+    .hero-availability span {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-availability strong {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      font-weight: 400;
+      display: block;
+      line-height: 1.05;
+    }
+
+    /* =========================================
+       4. STATS / HIGHLIGHTS BAR (4 KOLOM)
+       ========================================= */
+    .stats-section {
+      padding: 20px 0 40px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .stat-item {
+      padding: 26px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .stat-item + .stat-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 22%;
+      height: 56%;
+      width: 1px;
+      background-color: var(--border-subtle);
+    }
+
+    .stat-icon {
+      width: 18px;
+      height: 18px;
+      margin: 0 auto 10px;
+      color: var(--text-secondary);
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       5. FEATURED WORK / PROJECTS (GRID 3 KARTU)
+       ========================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 330px;
+      background: linear-gradient(160deg, var(--bg-surface-elevated) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-top {
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-index {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-family: var(--font-heading);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.28;
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .project-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stack-pill {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .project-arrow-btn {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: background-color var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .project-card:hover .project-arrow-btn {
+      background: var(--accent-metallic);
+      color: var(--accent-text-on-light);
+      border-color: transparent;
+      transform: translate(2px, -2px);
+    }
+
+    /* =========================================
+       6. ABOUT, CAPABILITIES & SKILLS BENTO (2 KOLOM)
+       ========================================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .about-block {
+      margin-bottom: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .about-text {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .about-text + .about-text {
+      margin-top: 10px;
+    }
+
+    .about-text strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 28px;
+    }
+
+    .capability-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .cap-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .cap-title {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .cap-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Kolom Kanan Bento: Skills (Tag per Kategori) & Background */
+    .bento-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .skill-group + .skill-group {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .skill-group-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 500;
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .edu-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .edu-item + .edu-item {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .edu-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .edu-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .edu-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =========================================
+       7. MY DESIGN PROCESS (5 LANGKAH HORIZONTAL)
+       ========================================= */
+    .process-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .process-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 12px;
+    }
+
+    .process-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -6px;
+      top: 2px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .process-step-title {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .process-step-title span {
+      color: var(--text-muted);
+      margin-right: 6px;
+    }
+
+    .process-step-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .process-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       8. CONTACT CTA BANNER
+       ========================================= */
+    .cta-banner {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.9fr;
+      align-items: center;
+      gap: 32px;
+      overflow: hidden;
+    }
+
+    /* Efek cahaya diagonal metalik di sisi kiri banner */
+    .cta-banner::before {
+      content: "";
+      position: absolute;
+      left: -8%;
+      top: -30%;
+      width: 46%;
+      height: 170%;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .cta-display {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 0.96;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .cta-sparkle {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 1.2rem;
+      vertical-align: middle;
+    }
+
+    .cta-middle {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-middle p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta-info {
+      position: relative;
+      z-index: 1;
+      border-left: 1px solid var(--border-subtle);
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cta-info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .cta-info-item:hover {
+      color: var(--text-primary);
+    }
+
+    .cta-info-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       9. FOOTER
+       ========================================= */
+    footer {
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .footer-connect {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-connect span {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .social-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    /* =========================================
+       10. RESPONSIVE (1 KOLOM DI HP)
+       ========================================= */
+    @media (max-width: 980px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-item:nth-child(3)::before {
+        display: none;
+      }
+
+      .stat-item:nth-child(n+3) {
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .bento-grid,
+      .cta-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-info {
+        border-left: none;
+        border-top: 1px solid var(--border-subtle);
+        padding-left: 0;
+        padding-top: 20px;
+      }
+
+      .process-panel {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-step::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 44px 0;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      /* Semua grid berubah menjadi 1 kolom di HP */
+      .hero-grid,
+      .stats-bar,
+      .projects-grid,
+      .capabilities-grid,
+      .process-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 32px 0 28px;
+      }
+
+      .hero-visual {
+        order: -1;
+        margin-bottom: 12px;
+      }
+
+      .hero-photo-card {
+        max-width: 260px;
+      }
+
+      .orbital-ring {
+        width: 300px;
+        height: 300px;
+        transform: translate(8px, -4px);
+      }
+
+      .hero-availability {
+        position: static;
+        text-align: left;
+        margin-top: 16px;
+      }
+
+      .stat-item + .stat-item::before {
+        display: none;
+      }
+
+      .stat-item + .stat-item {
+        border-top: 1px solid var(--border-subtle);
+      }
+
+      .cta-banner {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="monogram" aria-label="Beranda Oktarina Safira">OS</a>
+      <div class="nav-right">
+        <nav aria-label="Navigasi utama">
+          <ul class="nav-links">
+            <li><a href="#projects">Work</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <a href="#contact" class="btn-metallic pill">Let's Talk ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION (SPLIT + FOTO) -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow">
+            <strong>Oktarina Safira</strong>
+            <span aria-hidden="true">•</span>
+            <span>Portofolio CV</span>
+          </p>
+          <h1 class="hero-display">
+            UI/UX<br />DESIGNER
+          </h1>
+          <p class="hero-tagline">
+            Mengubah ide menjadi pengalaman digital yang menarik, interaktif, dan mudah digunakan.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-metallic">Lihat Project ↗</a>
+            <a href="#about" class="btn-ghost">Tentang Saya ↓</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="orbital-ring" aria-hidden="true">
+            <svg class="orbital-star" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+            </svg>
+          </div>
+          <div class="hero-photo-card">
+            <img src="WhatsApp Image 2026-12-16 at 15.41.52.jpeg" alt="Foto Oktarina Safira" />
+          </div>
+          <div class="hero-availability">
+            <span>Available For</span>
+            <strong>Junior Web &amp;<br />UI/UX ↗</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STATS / HIGHLIGHTS BAR (4 KOLOM) -->
+    <section class="stats-section" aria-label="Sorotan profil">
+      <div class="container">
+        <div class="stats-bar">
+          <div class="stat-item">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            </svg>
+            <div class="stat-value">UI/UX</div>
+            <div class="stat-label">Fokus Desain &amp; Interaksi</div>
+          </div>
+
+          <div class="stat-item">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="4" width="18" height="14" rx="2" />
+              <path d="M8 20h8" />
+            </svg>
+            <div class="stat-value">03</div>
+            <div class="stat-label">Proyek Portofolio</div>
+          </div>
+
+          <div class="stat-item">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+            </svg>
+            <div class="stat-value">Figma</div>
+            <div class="stat-label">Prototyping &amp; Layout</div>
+          </div>
+
+          <div class="stat-item">
+            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <div class="stat-value">Open</div>
+            <div class="stat-label">Siap Berkarya &amp; Belajar</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED WORK / PROJECTS (GRID 3 KARTU VIA JS) -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-kicker">Featured Work</h2>
+          <a href="#contact" class="section-link">Diskusi Proyek →</a>
+        </div>
+
+        <!-- Diisi otomatis oleh JavaScript dengan 1 fungsi createProjectCard -->
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. ABOUT, CAPABILITIES & SKILLS BENTO -->
+    <section id="about">
+      <div class="container bento-grid">
+        <!-- Kolom Kiri: About + Core Capabilities -->
+        <div>
+          <div class="about-block">
+            <div class="section-head" style="margin-bottom: 14px;">
+              <h2 class="section-kicker">Tentang Saya</h2>
+            </div>
+            <p class="about-text">
+              Halo! Saya <strong>Oktarina Safira</strong>, mahasiswa semester 5 program studi <strong>Teknik Informatika</strong> di <strong>Universitas Teknologi Bandung</strong> yang berfokus pada <strong>UI/UX Design</strong> serta pengembangan <strong>Junior Web</strong>. Saya senang merancang antarmuka web yang bersih, terstruktur, dan nyaman dipakai oleh pengguna.
+            </p>
+            <p class="about-text">
+              Saya terbiasa menerjemahkan kebutuhan produk menjadi tata letak visual dan prototipe interaktif di Figma sebelum diimplementasikan menjadi halaman web yang responsif.
+            </p>
+          </div>
+
+          <div class="section-head" style="margin-bottom: 20px;">
+            <h3 class="section-kicker">Core Capabilities</h3>
+          </div>
+
+          <div class="capabilities-grid">
+            <div class="capability-item">
+              <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+              </svg>
+              <div>
+                <h4 class="cap-title">UI/UX Design</h4>
+                <p class="cap-desc">Merancang antarmuka berpusat pada pengguna agar alur navigasi terasa intuitif dan jelas.</p>
+              </div>
+            </div>
+
+            <div class="capability-item">
+              <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M3 9h18" />
+              </svg>
+              <div>
+                <h4 class="cap-title">Website Layout</h4>
+                <p class="cap-desc">Menyusun hirarki visual dan struktur halaman responsif yang rapi di desktop maupun mobile.</p>
+              </div>
+            </div>
+
+            <div class="capability-item">
+              <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+              </svg>
+              <div>
+                <h4 class="cap-title">Visual Consistency</h4>
+                <p class="cap-desc">Menjaga keselarasan tipografi, warna, dan spasi agar tampilan produk terlihat modern.</p>
+              </div>
+            </div>
+
+            <div class="capability-item">
+              <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+              <div>
+                <h4 class="cap-title">Prototyping</h4>
+                <p class="cap-desc">Mengubah konsep desain menjadi prototipe interaktif untuk validasi sebelum tahap coding.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Skills (Tag per Kategori) & Profile Focus -->
+        <div id="skills" class="bento-stack">
+          <div class="panel-card">
+            <div class="section-head" style="margin-bottom: 18px;">
+              <h3 class="section-kicker">Skills &amp; Tools</h3>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-title">UI/UX &amp; Visual</div>
+              <div class="tag-list">
+                <span class="tag">UI/UX Design</span>
+                <span class="tag">UI Design</span>
+                <span class="tag">Website Layout</span>
+                <span class="tag">Prototyping</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-title">Design Tools</div>
+              <div class="tag-list">
+                <span class="tag">Figma</span>
+              </div>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-group-title">Web Foundation</div>
+              <div class="tag-list">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Responsive Design</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="section-head" style="margin-bottom: 16px;">
+              <h3 class="section-kicker">Target &amp; Education</h3>
+            </div>
+
+            <div class="edu-item">
+              <span class="edu-badge" aria-hidden="true">✦</span>
+              <div>
+                <div class="edu-title">Teknik Informatika — Semester 5</div>
+                <div class="edu-meta">Universitas Teknologi Bandung</div>
+              </div>
+            </div>
+
+            <div class="edu-item">
+              <span class="edu-badge" aria-hidden="true">⌘</span>
+              <div>
+                <div class="edu-title">UI/UX &amp; Junior Web Development</div>
+                <div class="edu-meta">Fokus pada desain bersih dan pengalaman pengguna yang interaktif</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MY DESIGN PROCESS (5 LANGKAH HORIZONTAL) -->
+    <section aria-label="Alur kerja desain">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-kicker">My Design Process</h2>
+        </div>
+
+        <div class="process-panel">
+          <div class="process-step">
+            <div>
+              <div class="process-step-title"><span>01</span>Discover</div>
+              <p class="process-step-desc">Memahami tujuan bisnis, kebutuhan pengguna, serta konteks produk.</p>
+            </div>
+            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+          </div>
+
+          <div class="process-step">
+            <div>
+              <div class="process-step-title"><span>02</span>Define</div>
+              <p class="process-step-desc">Menyusun arsitektur informasi dan alur utama agar solusi terarah.</p>
+            </div>
+            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+          </div>
+
+          <div class="process-step">
+            <div>
+              <div class="process-step-title"><span>03</span>Design</div>
+              <p class="process-step-desc">Merancang UI yang bersih, konsisten, dan mudah dipindai di Figma.</p>
+            </div>
+            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 19l7-7 3 3-7 7-3-3z" />
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+            </svg>
+          </div>
+
+          <div class="process-step">
+            <div>
+              <div class="process-step-title"><span>04</span>Prototype</div>
+              <p class="process-step-desc">Menghubungkan interaksi antar halaman serta menguji kelayakan HTML/CSS.</p>
+            </div>
+            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M16 18l6-6-6-6" />
+              <path d="M8 6l-6 6 6 6" />
+            </svg>
+          </div>
+
+          <div class="process-step">
+            <div>
+              <div class="process-step-title"><span>05</span>Deliver</div>
+              <p class="process-step-desc">Menyerahkan desain final siap pakai dan responsif untuk dikembangkan.</p>
+            </div>
+            <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M5 12h14" />
+              <path d="M13 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT CTA BANNER -->
+    <section id="contact">
+      <div class="container">
+        <div class="cta-banner">
+          <h2 class="cta-display">
+            Mari Bangun<br />Karya Hebat<br />Bersama <span class="cta-sparkle" aria-hidden="true">✦</span>
+          </h2>
+
+          <div class="cta-middle">
+            <p>
+              Tertarik melihat proses desain saya atau berdiskusi mengenai peluang Junior Web Developer &amp; UI/UX Designer? Silakan hubungi saya.
+            </p>
+            <div class="cta-actions">
+              <a
+                href="https://wa.me/628815099048?text=Halo%20Oktarina%2C%20saya%20tertarik%20melihat%20portofolio%20CV%20Anda."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-metallic"
+              >
+                Chat WhatsApp ↗
+              </a>
+              <a
+                href="https://www.linkedin.com/in/oktarina-safira-156294456"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="cta-info">
+            <a
+              href="https://www.linkedin.com/in/oktarina-safira-156294456"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-info-item"
+            >
+              <svg class="cta-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect x="2" y="9" width="4" height="12" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+              <span>linkedin.com/in/oktarina-safira-156294456</span>
+            </a>
+
+            <a
+              href="https://wa.me/628815099048?text=Halo%20Oktarina%2C%20saya%20tertarik%20melihat%20portofolio%20CV%20Anda."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-info-item"
+            >
+              <svg class="cta-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>+62 881-5099-048</span>
+            </a>
+
+            <div class="cta-info-item">
+              <svg class="cta-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Indonesia • Open to Remote &amp; On-Site</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Oktarina Safira. All Rights Reserved.</p>
+      <div class="footer-connect">
+        <span>Let's Connect</span>
+        <a
+          href="https://www.linkedin.com/in/oktarina-safira-156294456"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-pill"
+        >
+          LinkedIn
+        </a>
+        <a
+          href="https://wa.me/628815099048?text=Halo%20Oktarina%2C%20saya%20tertarik%20melihat%20portofolio%20CV%20Anda."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-pill"
+        >
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================
+    // DATA PROJECT DALAM ARRAY JAVASCRIPT
+    // =========================================
+    const projects = [
+      {
+        title: "D'O Coffee – Coffee Shop Website Design",
+        description:
+          "Perancangan desain UI website coffee shop dengan tampilan modern, elegan, dan minimalis. Website ini menampilkan informasi produk, katalog kopi, profil bisnis, testimonial pelanggan, artikel, serta informasi kontak.",
+        stack: ["Figma", "UI Design", "Website Layout", "Prototyping"],
+        link: "https://www.figma.com/proto/sQUbyN545JaCpfjBEg8oVT/Coffeshop-Landing-Page---Ngopi-Web-Design?node-id=74-91&t=uFBmM5oj5ioLgARp-1"
+      },
+      {
+        title: "[Contoh Project 2] Landing Page Aplikasi Edukasi",
+        description:
+          "Contoh slot kartu proyek kedua. Ganti judul, deskripsi, stack, dan tautan ini dengan proyek web atau studi kasus UI/UX Anda berikutnya agar portofolio terlihat lengkap.",
+        stack: ["Figma", "Wireframing", "Responsive UI"],
+        link: "#projects"
+      },
+      {
+        title: "[Contoh Project 3] Dashboard Manajemen Tugas",
+        description:
+          "Contoh slot kartu proyek ketiga. Anda bisa mengisinya dengan proyek front-end HTML/CSS/JS atau prototipe aplikasi lain yang pernah Anda kerjakan.",
+        stack: ["HTML", "CSS", "JavaScript"],
+        link: "#projects"
+      }
+    ];
+
+    // =========================================
+    // 1 FUNGSI UNTUK MEMBUAT KARTU PROJECT
+    // =========================================
+    function createProjectCard(project, index) {
+      const card = document.createElement("article");
+      card.className = "project-card";
+
+      const top = document.createElement("div");
+      top.className = "project-top";
+
+      const idx = document.createElement("span");
+      idx.className = "project-index";
+      idx.textContent = `Project 0${index + 1}`;
+
+      const title = document.createElement("h3");
+      title.className = "project-title";
+      title.textContent = project.title;
+
+      const description = document.createElement("p");
+      description.className = "project-desc";
+      description.textContent = project.description;
+
+      top.append(idx, title, description);
+
+      const bottom = document.createElement("div");
+      bottom.className = "project-bottom";
+
+      const stackWrapper = document.createElement("div");
+      stackWrapper.className = "project-stack";
+
+      project.stack.forEach((item) => {
+        const badge = document.createElement("span");
+        badge.className = "stack-pill";
+        badge.textContent = item;
+        stackWrapper.appendChild(badge);
+      });
+
+      const link = document.createElement("a");
+      link.className = "project-arrow-btn";
+      link.href = project.link;
+      link.setAttribute("aria-label", `Lihat demo ${project.title}`);
+      link.textContent = "↗";
+
+      if (project.link.startsWith("http")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+
+      bottom.append(stackWrapper, link);
+      card.append(top, bottom);
+      return card;
+    }
+
+    // =========================================
+    // RENDER SEMUA PROJECT KE DALAM GRID
+    // =========================================
+    const projectsGrid = document.getElementById("projects-grid");
+    projects.forEach((project, index) => {
+      projectsGrid.appendChild(createProjectCard(project, index));
+    });
+  </script>
+</body>
+</html>
