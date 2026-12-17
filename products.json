@@ -1,0 +1,203 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Fudgy Choco Brownies",
+      "category": "Brownies",
+      "price": 55000,
+      "stock": 12,
+      "isBestSeller": true,
+      "thumbnail": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 2,
+      "title": "Classic Burnt Cheesecake",
+      "category": "Cake",
+      "price": 115000,
+      "stock": 5,
+      "isBestSeller": true,
+      "thumbnail": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 3,
+      "title": "Tiramisu Dessert Box",
+      "category": "Dessert Box",
+      "price": 45000,
+      "stock": 9,
+      "isBestSeller": true,
+      "thumbnail": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 4,
+      "title": "Soft Red Velvet Cookies",
+      "category": "Cookies",
+      "price": 38000,
+      "stock": 15,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 5,
+      "title": "Belgian Choco Tart",
+      "category": "Pastry",
+      "price": 75000,
+      "stock": 0,
+      "outOfStockReason": "Habis terjual hari ini — dibuat segar kembali besok",
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 6,
+      "title": "Strawberry Shortcake Cup",
+      "category": "Dessert Box",
+      "price": 42000,
+      "stock": 8,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 7,
+      "title": "Matcha Mille Crepes",
+      "category": "Cake",
+      "price": 95000,
+      "stock": 4,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 8,
+      "title": "Cinnamon Butter Croissant",
+      "category": "Pastry",
+      "price": 32000,
+      "stock": 14,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 9,
+      "title": "Red Velvet Cream Cheese Cake",
+      "category": "Cake",
+      "price": 135000,
+      "stock": 3,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 10,
+      "title": "Choco Hazelnut Layer Cake",
+      "category": "Cake",
+      "price": 145000,
+      "stock": 4,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 11,
+      "title": "Lemon Butter Pound Cake",
+      "category": "Cake",
+      "price": 68000,
+      "stock": 7,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 12,
+      "title": "Lotus Biscoff Dessert Box",
+      "category": "Dessert Box",
+      "price": 48000,
+      "stock": 10,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 13,
+      "title": "Salted Caramel Brownies",
+      "category": "Brownies",
+      "price": 62000,
+      "stock": 8,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1515037893149-de7f840978e2?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 14,
+      "title": "Raspberry Fruit Tartlet",
+      "category": "Pastry",
+      "price": 39000,
+      "stock": 11,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 15,
+      "title": "Choco Chip Soft Cookies Box",
+      "category": "Cookies",
+      "price": 44000,
+      "stock": 16,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 16,
+      "title": "Dark Truffle Mousse Cake",
+      "category": "Cake",
+      "price": 125000,
+      "stock": 6,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 17,
+      "title": "Blueberry Cheesecake Slice",
+      "category": "Cake",
+      "price": 46000,
+      "stock": 9,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 18,
+      "title": "Almond Crunch Croissant",
+      "category": "Pastry",
+      "price": 36000,
+      "stock": 10,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 19,
+      "title": "Oreo Cream Dessert Box",
+      "category": "Dessert Box",
+      "price": 45000,
+      "stock": 12,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 20,
+      "title": "Matcha Almond Brownies",
+      "category": "Brownies",
+      "price": 65000,
+      "stock": 7,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1589119908995-c6837fa14848?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 21,
+      "title": "Vanilla Honey Brioche",
+      "category": "Pastry",
+      "price": 40000,
+      "stock": 13,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": 22,
+      "title": "Pistachio Cream Eclair",
+      "category": "Pastry",
+      "price": 52000,
+      "stock": 6,
+      "isBestSeller": false,
+      "thumbnail": "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80"
+    }
+  ]
+}

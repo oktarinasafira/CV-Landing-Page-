@@ -1413,7 +1413,7 @@
 
   <script>
     // =========================================
-    // DATA PROJECT DALAM ARRAY JAVASCRIPT
+    // DATA PROJECT MANUAL & KONFIGURASI GITHUB API
     // =========================================
     const projects = [
       {
@@ -1424,18 +1424,33 @@
         link: "https://www.figma.com/proto/sQUbyN545JaCpfjBEg8oVT/Coffeshop-Landing-Page---Ngopi-Web-Design?node-id=74-91&t=uFBmM5oj5ioLgARp-1"
       },
       {
-        title: "[Contoh Project 2] Landing Page Aplikasi Edukasi",
+        title: "Katalog Produk Interaktif",
         description:
-          "Contoh slot kartu proyek kedua. Ganti judul, deskripsi, stack, dan tautan ini dengan proyek web atau studi kasus UI/UX Anda berikutnya agar portofolio terlihat lengkap.",
-        stack: ["Figma", "Wireframing", "Responsive UI"],
-        link: "#projects"
+          "Katalog produk bakery interaktif dengan fitur pencarian, filter rentang harga, informasi stok, dan pemesanan langsung melalui WhatsApp.",
+        stack: ["React", "REST API"],
+        link: "katalog.html"
+      }
+    ];
+
+    const GITHUB_API_URL =
+      "https://api.github.com/users/oktarinasafira/repos?sort=updated";
+    const SELECTED_GITHUB_REPOS = ["CV-Landing-Page-", "Kampusku"];
+    const GITHUB_FALLBACK_DESCRIPTIONS = {
+      "CV-Landing-Page-":
+        "Website portofolio CV landing page responsif milik Oktarina Safira."
+    };
+    const GITHUB_FALLBACK_PROJECTS = [
+      {
+        title: "CV-Landing-Page-",
+        description: GITHUB_FALLBACK_DESCRIPTIONS["CV-Landing-Page-"],
+        stack: ["HTML", "GitHub"],
+        link: "https://cv-landing-page-omega.vercel.app"
       },
       {
-        title: "[Contoh Project 3] Dashboard Manajemen Tugas",
-        description:
-          "Contoh slot kartu proyek ketiga. Anda bisa mengisinya dengan proyek front-end HTML/CSS/JS atau prototipe aplikasi lain yang pernah Anda kerjakan.",
-        stack: ["HTML", "CSS", "JavaScript"],
-        link: "#projects"
+        title: "Kampusku",
+        description: "mencoba mengerjakan tugas pertama pemrograman mobile 2",
+        stack: ["C++", "GitHub"],
+        link: "https://github.com/oktarinasafira/Kampusku"
       }
     ];
 
@@ -1493,12 +1508,54 @@
     }
 
     // =========================================
-    // RENDER SEMUA PROJECT KE DALAM GRID
+    // RENDER SEMUA PROJECT (MANUAL + GITHUB API)
     // =========================================
     const projectsGrid = document.getElementById("projects-grid");
-    projects.forEach((project, index) => {
-      projectsGrid.appendChild(createProjectCard(project, index));
-    });
+
+    function renderProjects(list) {
+      projectsGrid.innerHTML = "";
+      list.forEach((project, index) => {
+        projectsGrid.appendChild(createProjectCard(project, index));
+      });
+    }
+
+    async function loadProjects() {
+      renderProjects(projects);
+
+      try {
+        const res = await fetch(GITHUB_API_URL);
+        if (!res.ok) {
+          throw new Error(`GitHub API status ${res.status}`);
+        }
+
+        const repos = await res.json();
+        const githubProjects = SELECTED_GITHUB_REPOS
+          .map((repoName) => repos.find((r) => r.name === repoName))
+          .filter(Boolean)
+          .map((repo) => ({
+            title: repo.name,
+            description:
+              repo.description ||
+              GITHUB_FALLBACK_DESCRIPTIONS[repo.name] ||
+              "Repository GitHub publik Oktarina Safira.",
+            stack: [
+              ...(repo.language ? [repo.language] : []),
+              ...(Array.isArray(repo.topics) ? repo.topics : []),
+              "GitHub"
+            ],
+            link: repo.homepage || repo.html_url
+          }));
+
+        renderProjects([
+          ...projects,
+          ...(githubProjects.length ? githubProjects : GITHUB_FALLBACK_PROJECTS)
+        ]);
+      } catch (err) {
+        renderProjects([...projects, ...GITHUB_FALLBACK_PROJECTS]);
+      }
+    }
+
+    loadProjects();
   </script>
 </body>
 </html>
